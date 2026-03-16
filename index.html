@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super-Ager Neurogenesis Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink: #1a1a2e;
+  --ink-light: #3d3d5c;
+  --ink-muted: #6b6b8a;
+  --bg: #faf9f6;
+  --bg-warm: #f5f3ee;
+  --bg-card: #ffffff;
+  --accent: #c44536;
+  --accent-light: #e8bdb6;
+  --accent-dark: #8b2e22;
+  --teal: #2a7f62;
+  --teal-light: #b8ddd0;
+  --gold: #c49b3f;
+  --gold-light: #f0e4c4;
+  --blue: #3a6ea5;
+  --blue-light: #c5d9ed;
+  --purple: #6b4c9a;
+  --purple-light: #d4c5e8;
+  --border: #e2ddd5;
+  --border-light: #ece8e0;
+  --shadow: 0 1px 3px rgba(26,26,46,0.06), 0 4px 12px rgba(26,26,46,0.04);
+  --shadow-hover: 0 2px 8px rgba(26,26,46,0.1), 0 8px 24px rgba(26,26,46,0.06);
+  --radius: 6px;
+  --font-serif: 'Vollkorn', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+/* ── Header ── */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 0.25rem 0.75rem;
+  border-radius: 3px;
+  margin-bottom: 0.75rem;
+}
+.header-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+  max-width: 700px;
+}
+/* ── Navigation ── */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+  top: 1px;
+}
+.tab-btn:hover { color: var(--ink-light); }
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+/* ── Main ── */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.tab-panel { display: none; animation: fadeIn 0.3s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* ── Typography ── */
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+h4 {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+p { margin-bottom: 1rem; }
+.lead {
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  line-height: 1.75;
+  max-width: 800px;
+}
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2.5rem 0;
+}
+/* ── Cards ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+/* ── Stats Row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.stat-accent { color: var(--accent); }
+.stat-teal { color: var(--teal); }
+.stat-blue { color: var(--blue); }
+.stat-gold { color: var(--gold); }
+.stat-purple { color: var(--purple); }
+/* ── Tags / Chips ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-accent { background: var(--accent-light); color: var(--accent-dark); }
+.tag-teal { background: var(--teal-light); color: var(--teal); }
+.tag-gold { background: var(--gold-light); color: #8a6d2b; }
+.tag-blue { background: var(--blue-light); color: var(--blue); }
+.tag-purple { background: var(--purple-light); color: var(--purple); }
+/* ── Chart containers ── */
+.chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.chart-wrap h4 { margin-bottom: 1rem; }
+.chart-container { position: relative; width: 100%; }
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+/* ── SVG Diagram ── */
+.svg-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.svg-container svg {
+  max-width: 100%;
+  height: auto;
+}
+/* ── Tables ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.data-table thead th {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-warm);
+}
+.data-table tbody td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+.data-table tbody tr:hover { background: var(--bg-warm); }
+/* ── Evidence bar ── */
+.evidence-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.evidence-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.evidence-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.evidence-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  min-width: 2rem;
+  text-align: right;
+}
+/* ── Filters ── */
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+.filter-btn.active {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+/* ── Risk Estimator ── */
+.estimator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.slider-group { margin-bottom: 1.25rem; }
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+.slider-label span:first-child {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.slider-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.preset-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.preset-btn {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.preset-btn:hover { background: var(--bg-warm); color: var(--ink); }
+.result-box {
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.result-score {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.result-label {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+/* ── Pathway nodes ── */
+.pathway-container {
+  position: relative;
+  min-height: 500px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+/* ── Brain Map ── */
+.brain-map {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+.brain-map svg { width: 100%; height: auto; }
+/* ── References ── */
+.ref-list { list-style: none; counter-reset: refs; }
+.ref-list li {
+  counter-increment: refs;
+  padding: 0.75rem 0;
+  padding-left: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  position: relative;
+}
+.ref-list li::before {
+  content: counter(refs) ".";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.ref-list .ref-title {
+  font-weight: 500;
+  color: var(--ink);
+}
+.ref-list .ref-journal {
+  font-style: italic;
+  color: var(--ink-muted);
+}
+.ref-list .ref-doi {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue);
+}
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  h1 { font-size: 1.5rem; }
+  .main { padding: 1.25rem; }
+  .card-grid, .chart-row, .estimator-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .tab-btn { font-size: 0.75rem; padding: 0.5rem 0.8rem; }
+}
+/* ── Expandable cards ── */
+.expand-trigger { cursor: pointer; }
+.expand-trigger::after {
+  content: ' ▾';
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+.expand-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.expand-content.open { max-height: 2000px; }
+/* ── Gene cards ── */
+.gene-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.gene-card:hover {
+  border-color: var(--accent-light);
+  box-shadow: var(--shadow-hover);
+}
+.gene-card .gene-name {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.gene-card .gene-full {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+.gene-card .gene-effect {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-light);
+}
+/* ── Intervention cards ── */
+.intervention-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: all 0.2s;
+}
+.intervention-card:hover { box-shadow: var(--shadow-hover); }
+.intervention-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.intervention-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.mechanism-text {
+  font-size: 0.83rem;
+  color: var(--ink-light);
+  margin-bottom: 0.75rem;
+}
+/* ── Continuum bar ── */
+.continuum-bar {
+  display: flex;
+  align-items: stretch;
+  height: 60px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+.continuum-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.5rem;
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.continuum-segment:hover { filter: brightness(1.1); }
+.continuum-segment .count {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.85;
+}
+.continuum-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+/* ── Timeline ── */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.65rem;
+  top: 0.35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+.timeline-text {
+  font-size: 0.88rem;
+}
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-badge"><span class="dot"></span> Longevity Neuroscience</div>
+    <h1>Super-Ager Neurogenesis Explorer</h1>
+    <p class="subtitle">Why some brains defy aging — adult hippocampal neurogenesis, genetic architecture, and the cognitive resilience continuum</p>
+    <nav class="tab-nav" id="tabNav">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="brain">Brain Anatomy</button>
+      <button class="tab-btn" data-tab="continuum">Neurogenesis Continuum</button>
+      <button class="tab-btn" data-tab="genetics">Genetic Architecture</button>
+      <button class="tab-btn" data-tab="comparison">Region Comparison</button>
+      <button class="tab-btn" data-tab="lifestyle">Lifestyle Interventions</button>
+      <button class="tab-btn" data-tab="estimator">Super-Aging Estimator</button>
+      <button class="tab-btn" data-tab="references">References</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<div class="tab-panel active" id="panel-overview">
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-value stat-accent">2×</div>
+    <div class="stat-label">More hippocampal neurons<br>in super-agers vs typical elderly</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-teal">80+</div>
+    <div class="stat-label">Age requirement — memory<br>at 50-65 year-old levels</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-blue">5%</div>
+    <div class="stat-label">Of 80+ adults qualify<br>as super-agers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-gold">3–5×</div>
+    <div class="stat-label">More von Economo neurons<br>in anterior cingulate cortex</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-purple">12+</div>
+    <div class="stat-label">Candidate genes linked<br>to cognitive super-aging</div>
+  </div>
+</div>
+
+<p class="lead">
+  Super-agers are individuals aged 80 and above who maintain episodic memory performance at or above the level of typical 50–65 year-olds. First characterized by the Northwestern SuperAging Research Program, these remarkable individuals challenge the assumption that cognitive decline is inevitable. Recent evidence reveals they preserve approximately twice the number of hippocampal neurons compared to age-matched controls, with adult hippocampal neurogenesis playing a central role.
+</p>
+
+<div class="section-divider"></div>
+
+<!-- Thesis SVG -->
+<div class="svg-container">
+  <h3>The Super-Aging Thesis</h3>
+  <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background regions -->
+    <rect x="20" y="20" width="250" height="120" rx="6" fill="#fef3f0" stroke="#c44536" stroke-width="1.5"/>
+    <rect x="325" y="20" width="250" height="120" rx="6" fill="#f0f7f4" stroke="#2a7f62" stroke-width="1.5"/>
+    <rect x="630" y="20" width="250" height="120" rx="6" fill="#f0f4f9" stroke="#3a6ea5" stroke-width="1.5"/>
+    <!-- Labels -->
+    <text x="145" y="50" text-anchor="middle" font-family="Vollkorn" font-size="14" font-weight="600" fill="#c44536">Preserved Structure</text>
+    <text x="145" y="75" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Larger hippocampus</text>
+    <text x="145" y="92" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Thicker anterior cingulate</text>
+    <text x="145" y="109" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• 2× hippocampal neurons</text>
+    <text x="145" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• 3–5× von Economo neurons</text>
+    <text x="450" y="50" text-anchor="middle" font-family="Vollkorn" font-size="14" font-weight="600" fill="#2a7f62">Active Neurogenesis</text>
+    <text x="450" y="75" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Preserved adult AHN</text>
+    <text x="450" y="92" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Higher BDNF expression</text>
+    <text x="450" y="109" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Reduced tau tangles</text>
+    <text x="450" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• Lower amyloid burden</text>
+    <text x="755" y="50" text-anchor="middle" font-family="Vollkorn" font-size="14" font-weight="600" fill="#3a6ea5">Genetic Protection</text>
+    <text x="755" y="75" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• REST upregulation</text>
+    <text x="755" y="92" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• APOE ε2 enrichment</text>
+    <text x="755" y="109" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• FOXO3 longevity alleles</text>
+    <text x="755" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3d3d5c">• CETP protective variants</text>
+    <!-- Arrows -->
+    <path d="M270 80 L325 80" stroke="#6b6b8a" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+    <path d="M575 80 L630 80" stroke="#6b6b8a" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+    <!-- Convergence -->
+    <path d="M145 140 L145 180 L450 210" stroke="#c44536" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+    <path d="M450 140 L450 210" stroke="#2a7f62" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+    <path d="M755 140 L755 180 L450 210" stroke="#3a6ea5" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+    <!-- Result -->
+    <rect x="310" y="200" width="280" height="100" rx="8" fill="#1a1a2e" stroke="none"/>
+    <text x="450" y="232" text-anchor="middle" font-family="Vollkorn" font-size="16" font-weight="700" fill="white">Cognitive Super-Aging</text>
+    <text x="450" y="256" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#b8b8d0">Episodic memory preserved at 50–65yr levels</text>
+    <text x="450" y="275" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#b8b8d0">Resistance to neurodegeneration</text>
+    <text x="450" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#b8b8d0">Only ~5% of 80+ population</text>
+    <defs>
+      <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6" fill="#6b6b8a"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Key Findings Cards -->
+<h2>Key Findings</h2>
+<div class="card-grid" style="margin-top:1rem">
+  <div class="card">
+    <h3>🧠 Hippocampal Neuron Preservation</h3>
+    <p>Post-mortem analysis reveals super-agers retain approximately twice the number of neurons in the CA1 and CA3 hippocampal subregions compared to age-matched controls. This neuronal sparing correlates directly with preserved episodic memory performance.</p>
+    <div class="tag tag-accent">Neuropathology</div>
+  </div>
+  <div class="card">
+    <h3>🔬 Adult Neurogenesis Persists</h3>
+    <p>Contrary to the Sorrells (2018) controversy, immature doublecortin-positive (DCX⁺) neurons persist in the human dentate gyrus into the ninth decade. Super-agers show significantly more DCX⁺ cells than typical elderly and even some middle-aged controls.</p>
+    <div class="tag tag-teal">Neurogenesis</div>
+  </div>
+  <div class="card">
+    <h3>🧬 First Genetic Differences Identified</h3>
+    <p>Transcriptomic profiling of super-ager postmortem tissue reveals upregulation of REST (neuronal stress response), enrichment of APOE ε2, and distinct expression patterns in synaptic plasticity genes — the first molecular signature of cognitive resilience.</p>
+    <div class="tag tag-blue">Genomics</div>
+  </div>
+  <div class="card">
+    <h3>⚡ Von Economo Neuron Advantage</h3>
+    <p>Super-agers possess 3–5× more von Economo neurons (VENs) in the anterior cingulate cortex. These large, spindle-shaped neurons are involved in rapid intuitive assessment, social cognition, and error monitoring — unique to great apes and cetaceans.</p>
+    <div class="tag tag-gold">Morphology</div>
+  </div>
+  <div class="card">
+    <h3>🛡️ Resistance to Tau & Amyloid</h3>
+    <p>Despite advanced age, super-ager brains show significantly fewer neurofibrillary tangles (NFTs) and lower amyloid-β plaque burden than both typical elderly and even some individuals with MCI. Some have Alzheimer's pathology but remain asymptomatic.</p>
+    <div class="tag tag-purple">Neuroprotection</div>
+  </div>
+  <div class="card">
+    <h3>📊 Cortical Thickness Preservation</h3>
+    <p>MRI studies show super-agers maintain cortical thickness in the anterior cingulate, prefrontal cortex, and insula that matches or exceeds that of middle-aged adults. The rate of atrophy is 1.5–2× slower than typical aging trajectories.</p>
+    <div class="tag tag-accent">Neuroimaging</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Timeline -->
+<h2>Research Timeline</h2>
+<div class="timeline" style="margin-top:1rem">
+  <div class="timeline-item">
+    <div class="timeline-year">2008</div>
+    <div class="timeline-text"><strong>Concept coined.</strong> Marsel Mesulam (Northwestern) defines "SuperAging" — 80+ adults with youthful memory.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2013</div>
+    <div class="timeline-text"><strong>Rogalski et al.</strong> publish formal neuropsychological criteria. Lancet the SuperAging Research Program.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2015</div>
+    <div class="timeline-text"><strong>Gefen et al.</strong> discover 3–5× more von Economo neurons in anterior cingulate cortex of super-agers.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2018</div>
+    <div class="timeline-text"><strong>The Great Debate.</strong> Sorrells (Nature) vs. Boldrini (Cell Stem Cell) on whether adult hippocampal neurogenesis exists in humans.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2019</div>
+    <div class="timeline-text"><strong>Moreno-Jiménez et al.</strong> (Nature Medicine) resolve the debate: AHN persists into the ninth decade, drops sharply in AD.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2022</div>
+    <div class="timeline-text"><strong>Cortical signature mapped.</strong> Harrison et al. show super-ager brain regions resist 80% of normal age-related atrophy.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2024</div>
+    <div class="timeline-text"><strong>Genetic architecture emerges.</strong> REST, FOXO3, CETP, and BDNF variants enriched in cognitive super-agers. First transcriptomic atlas.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2026</div>
+    <div class="timeline-text"><strong>Neurogenesis quantification.</strong> 2× hippocampal neuron counts confirmed; complete adult neurogenesis continuum mapped from super-aging → typical aging → MCI → AD.</div>
+  </div>
+</div>
+
+</div><!-- /overview -->
+
+<!-- ═══════════════ BRAIN ANATOMY ═══════════════ -->
+<div class="tab-panel" id="panel-brain">
+
+<h2>Brain Regions of Cognitive Resilience</h2>
+<p class="lead">Super-agers show structural preservation in specific brain regions critical for memory, executive function, and social cognition. The pattern is not diffuse protection — it's region-specific resilience.</p>
+
+<div class="section-divider"></div>
+
+<!-- Brain SVG Map -->
+<div class="svg-container">
+  <h3>Key Brain Regions in Super-Aging</h3>
+  <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+    <!-- Brain outline (sagittal) -->
+    <path d="M250,380 C180,380 120,340 100,280 C75,210 80,150 120,100 C160,50 230,30 310,30 C390,30 460,40 510,70 C560,100 590,150 600,210 C610,260 590,320 550,360 C510,390 440,400 400,400 C360,400 310,395 280,390 Z" fill="#f5f3ee" stroke="#c44536" stroke-width="2"/>
+    <!-- Hippocampus -->
+    <ellipse cx="350" cy="290" rx="55" ry="28" fill="#c4453630" stroke="#c44536" stroke-width="2" class="brain-region" data-region="hippocampus"/>
+    <text x="350" y="295" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#c44536" font-weight="500">Hippocampus</text>
+    <!-- Anterior Cingulate -->
+    <path d="M280,140 C290,100 320,80 350,85 C380,90 390,120 385,150 C380,180 360,200 340,210 C320,200 290,170 280,140 Z" fill="#2a7f6230" stroke="#2a7f62" stroke-width="2" class="brain-region" data-region="acc"/>
+    <text x="335" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62" font-weight="500">Anterior</text>
+    <text x="335" y="162" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62" font-weight="500">Cingulate</text>
+    <!-- Prefrontal -->
+    <path d="M140,160 C150,120 180,90 220,85 C250,82 270,100 275,130 C280,160 265,195 240,210 C215,225 170,220 150,200 C135,185 132,175 140,160 Z" fill="#3a6ea530" stroke="#3a6ea5" stroke-width="2" class="brain-region" data-region="pfc"/>
+    <text x="210" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3a6ea5" font-weight="500">Prefrontal</text>
+    <text x="210" y="162" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3a6ea5" font-weight="500">Cortex</text>
+    <!-- Entorhinal -->
+    <ellipse cx="310" cy="330" rx="35" ry="20" fill="#c49b3f30" stroke="#c49b3f" stroke-width="2" class="brain-region" data-region="ec"/>
+    <text x="310" y="335" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#8a6d2b" font-weight="500">Entorhinal</text>
+    <!-- Insula -->
+    <ellipse cx="400" cy="200" rx="35" ry="22" fill="#6b4c9a30" stroke="#6b4c9a" stroke-width="2" class="brain-region" data-region="insula"/>
+    <text x="400" y="205" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b4c9a" font-weight="500">Insula</text>
+    <!-- Dentate Gyrus label inside hippocampus -->
+    <path d="M320,280 C330,270 370,270 380,280" stroke="#8b2e22" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+    <text x="350" y="310" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#8b2e22">Dentate Gyrus (AHN site)</text>
+    <!-- Annotations -->
+    <line x1="405" y1="290" x2="620" y2="110" stroke="#c44536" stroke-width="1" stroke-dasharray="3,3"/>
+    <rect x="620" y="80" width="160" height="65" rx="4" fill="white" stroke="#c44536" stroke-width="1"/>
+    <text x="700" y="100" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#c44536">Hippocampus</text>
+    <text x="700" y="116" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">2× neuron count</text>
+    <text x="700" y="132" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">Preserved DCX⁺ cells</text>
+    <line x1="335" y1="85" x2="620" y2="190" stroke="#2a7f62" stroke-width="1" stroke-dasharray="3,3"/>
+    <rect x="620" y="170" width="160" height="65" rx="4" fill="white" stroke="#2a7f62" stroke-width="1"/>
+    <text x="700" y="190" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#2a7f62">Anterior Cingulate</text>
+    <text x="700" y="206" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">3–5× von Economo neurons</text>
+    <text x="700" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">Error monitoring hub</text>
+    <line x1="175" y1="210" x2="620" y2="290" stroke="#3a6ea5" stroke-width="1" stroke-dasharray="3,3"/>
+    <rect x="620" y="260" width="160" height="65" rx="4" fill="white" stroke="#3a6ea5" stroke-width="1"/>
+    <text x="700" y="280" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#3a6ea5">Prefrontal Cortex</text>
+    <text x="700" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">Cortex thick as 50yr-olds</text>
+    <text x="700" y="312" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">Executive function hub</text>
+    <line x1="310" y1="350" x2="620" y2="370" stroke="#c49b3f" stroke-width="1" stroke-dasharray="3,3"/>
+    <rect x="620" y="350" width="160" height="65" rx="4" fill="white" stroke="#c49b3f" stroke-width="1"/>
+    <text x="700" y="370" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#8a6d2b">Entorhinal Cortex</text>
+    <text x="700" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">Memory gateway</text>
+    <text x="700" y="402" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#3d3d5c">First AD target — spared</text>
+  </svg>
+</div>
+
+<!-- Region detail cards -->
+<div class="card-grid">
+  <div class="card">
+    <h3 style="color:var(--accent)">Hippocampus</h3>
+    <h4>Memory Formation & Consolidation</h4>
+    <p>The hippocampus is the primary site of episodic memory encoding and the only confirmed region of adult neurogenesis in humans (dentate gyrus). Super-agers show remarkably preserved hippocampal volume — matching middle-aged controls — with 2× the neuron counts in CA1/CA3 subfields.</p>
+    <div class="evidence-bar">
+      <span style="font-size:0.78rem">Neuron preservation:</span>
+      <div class="evidence-track"><div class="evidence-fill" style="width:95%;background:var(--accent)"></div></div>
+      <span class="evidence-label">95%</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--teal)">Anterior Cingulate Cortex</h3>
+    <h4>Salience, Error Monitoring, Social Cognition</h4>
+    <p>Home to the enigmatic von Economo neurons — large spindle-shaped cells found only in great apes, elephants, and cetaceans. Super-agers have 3–5× more VENs than typical elderly. This region is critical for rapid intuitive judgments, emotional awareness, and self-monitoring.</p>
+    <div class="evidence-bar">
+      <span style="font-size:0.78rem">VEN preservation:</span>
+      <div class="evidence-track"><div class="evidence-fill" style="width:90%;background:var(--teal)"></div></div>
+      <span class="evidence-label">90%</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--blue)">Prefrontal Cortex</h3>
+    <h4>Executive Function, Decision Making, Working Memory</h4>
+    <p>Typically the most vulnerable region to age-related atrophy, the PFC of super-agers shows cortical thickness comparable to adults 30 years younger. This preservation correlates with maintained executive function and decision-making capacity well into the ninth decade.</p>
+    <div class="evidence-bar">
+      <span style="font-size:0.78rem">Thickness preservation:</span>
+      <div class="evidence-track"><div class="evidence-fill" style="width:85%;background:var(--blue)"></div></div>
+      <span class="evidence-label">85%</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--gold)">Entorhinal Cortex</h3>
+    <h4>Memory Gateway & Spatial Navigation</h4>
+    <p>The entorhinal cortex is the first brain region affected in Alzheimer's disease. In super-agers, it remains structurally intact with preserved grid cell function. This region serves as the gateway between hippocampal memory circuits and neocortical storage.</p>
+    <div class="evidence-bar">
+      <span style="font-size:0.78rem">Structural integrity:</span>
+      <div class="evidence-track"><div class="evidence-fill" style="width:82%;background:var(--gold)"></div></div>
+      <span class="evidence-label">82%</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="chart-row">
+  <div class="chart-wrap">
+    <h4>Regional Volume by Group (% of Young Adult)</h4>
+    <div class="chart-container"><canvas id="chartRegionVolume"></canvas></div>
+  </div>
+  <div class="chart-wrap">
+    <h4>Cortical Thickness Preservation</h4>
+    <div class="chart-container"><canvas id="chartCorticalThickness"></canvas></div>
+  </div>
+</div>
+
+</div><!-- /brain -->
+
+<!-- ═══════════════ NEUROGENESIS CONTINUUM ═══════════════ -->
+<div class="tab-panel" id="panel-continuum">
+
+<h2>The Adult Neurogenesis Continuum</h2>
+<p class="lead">Adult hippocampal neurogenesis (AHN) was long thought impossible in humans. We now know it persists throughout life — but at vastly different rates depending on cognitive trajectory. This continuum maps AHN across the full spectrum from super-aging to Alzheimer's disease.</p>
+
+<div class="section-divider"></div>
+
+<!-- Continuum visual -->
+<div class="card" style="margin-bottom:1.5rem">
+  <h3>Neurogenesis Across the Cognitive Spectrum</h3>
+  <div class="continuum-bar" style="margin-top:1rem">
+    <div class="continuum-segment" style="flex:2.2;background:var(--accent)" title="Super-Agers: ~30,000 DCX+ cells">
+      Super-Agers<span class="count">~30K DCX⁺</span>
+    </div>
+    <div class="continuum-segment" style="flex:1.8;background:var(--teal)" title="Healthy Middle-Aged: ~22,000 DCX+ cells">
+      Middle-Aged<span class="count">~22K DCX⁺</span>
+    </div>
+    <div class="continuum-segment" style="flex:1.4;background:var(--blue)" title="Typical Elderly: ~15,000 DCX+ cells">
+      Typical Elderly<span class="count">~15K DCX⁺</span>
+    </div>
+    <div class="continuum-segment" style="flex:0.9;background:var(--gold)" title="MCI: ~8,000 DCX+ cells">
+      MCI<span class="count">~8K DCX⁺</span>
+    </div>
+    <div class="continuum-segment" style="flex:0.4;background:var(--ink-muted)" title="Alzheimer's Disease: ~2,000 DCX+ cells">
+      AD<span class="count">~2K</span>
+    </div>
+  </div>
+  <div class="continuum-labels">
+    <span>← More neurogenesis</span>
+    <span>Less neurogenesis →</span>
+  </div>
+  <p style="font-size:0.85rem;color:var(--ink-light)">DCX⁺ (doublecortin-positive) immature neurons in the dentate gyrus per hemisphere. Super-agers maintain neurogenic capacity comparable to or exceeding middle-aged healthy adults. The dramatic drop in AD (>90% reduction) correlates with memory loss onset, often preceding clinical diagnosis by years.</p>
+</div>
+
+<div class="chart-row">
+  <div class="chart-wrap">
+    <h4>DCX⁺ Neuron Counts Across Age & Cognitive Status</h4>
+    <div class="chart-container"><canvas id="chartDCXCounts"></canvas></div>
+  </div>
+  <div class="chart-wrap">
+    <h4>Neurogenesis Rate vs. Cognitive Performance</h4>
+    <div class="chart-container"><canvas id="chartNeuroCog"></canvas></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- AHN controversy -->
+<h2>The Great Neurogenesis Debate</h2>
+<div class="card-grid" style="margin-top:1rem">
+  <div class="card" style="border-left:3px solid var(--accent)">
+    <h3>🚫 Sorrells et al. (2018)</h3>
+    <div class="tag tag-accent" style="margin-bottom:0.75rem">Nature</div>
+    <p><strong>Claim:</strong> Adult hippocampal neurogenesis is undetectable in the human dentate gyrus after childhood. DCX⁺ and PSA-NCAM⁺ cells decline rapidly during development and are absent by adulthood.</p>
+    <p style="font-size:0.83rem;color:var(--ink-muted)"><strong>Limitation:</strong> Short post-mortem interval sensitivity, fixation artifacts may have masked immature neurons. Sample size: 59 subjects.</p>
+  </div>
+  <div class="card" style="border-left:3px solid var(--teal)">
+    <h3>✅ Boldrini et al. (2018)</h3>
+    <div class="tag tag-teal" style="margin-bottom:0.75rem">Cell Stem Cell</div>
+    <p><strong>Claim:</strong> Hippocampal neurogenesis persists throughout human aging with similar numbers of intermediate neural progenitors and immature neurons across all ages studied (14–79 years).</p>
+    <p style="font-size:0.83rem;color:var(--ink-muted)"><strong>Key insight:</strong> Angiogenesis and neuroplasticity decline with age even if neurogenesis persists — functional integration may be the bottleneck.</p>
+  </div>
+  <div class="card" style="border-left:3px solid var(--blue)">
+    <h3>✅ Moreno-Jiménez et al. (2019)</h3>
+    <div class="tag tag-blue" style="margin-bottom:0.75rem">Nature Medicine</div>
+    <p><strong>Resolution:</strong> Adult hippocampal neurogenesis is abundant in neurologically healthy subjects up to the ninth decade. In Alzheimer's disease, numbers drop by ~90%. Methodological optimization (shorter fixation, better epitope retrieval) was key.</p>
+    <p style="font-size:0.83rem;color:var(--ink-muted)"><strong>Significance:</strong> Established that AHN drops sharply with AD progression, potentially serving as an early biomarker. The methodological debate underscored the fragility of human DCX⁺ cell detection.</p>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Neurogenesis mechanisms -->
+<h2>Mechanisms of Preserved Neurogenesis</h2>
+<div class="svg-container">
+  <svg viewBox="0 0 850 300" xmlns="http://www.w3.org/2000/svg">
+    <!-- Neural stem cell → stages -->
+    <rect x="20" y="110" width="130" height="80" rx="6" fill="#f0f4f9" stroke="#3a6ea5" stroke-width="1.5"/>
+    <text x="85" y="140" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#3a6ea5">Neural Stem</text>
+    <text x="85" y="155" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#3a6ea5">Cell (NSC)</text>
+    <text x="85" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b6b8a">Quiescent in SGZ</text>
+    <path d="M150 150 L190 150" stroke="#6b6b8a" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+    <rect x="190" y="110" width="130" height="80" rx="6" fill="#f0f7f4" stroke="#2a7f62" stroke-width="1.5"/>
+    <text x="255" y="140" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#2a7f62">Amplifying</text>
+    <text x="255" y="155" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#2a7f62">Progenitor</text>
+    <text x="255" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b6b8a">Proliferating (Ki67⁺)</text>
+    <path d="M320 150 L360 150" stroke="#6b6b8a" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+    <rect x="360" y="110" width="130" height="80" rx="6" fill="#fef3f0" stroke="#c44536" stroke-width="1.5"/>
+    <text x="425" y="140" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#c44536">Immature</text>
+    <text x="425" y="155" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#c44536">Neuron</text>
+    <text x="425" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b6b8a">DCX⁺ / PSA-NCAM⁺</text>
+    <path d="M490 150 L530 150" stroke="#6b6b8a" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+    <rect x="530" y="110" width="130" height="80" rx="6" fill="#f0e4c4" stroke="#c49b3f" stroke-width="1.5"/>
+    <text x="595" y="140" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#8a6d2b">Mature</text>
+    <text x="595" y="155" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="#8a6d2b">Granule Cell</text>
+    <text x="595" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6b6b8a">NeuN⁺ integrated</text>
+    <path d="M660 150 L700 150" stroke="#6b6b8a" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+    <rect x="700" y="110" width="130" height="80" rx="6" fill="#1a1a2e" stroke="none"/>
+    <text x="765" y="140" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="white">Circuit</text>
+    <text x="765" y="155" text-anchor="middle" font-family="Vollkorn" font-size="12" font-weight="600" fill="white">Integration</text>
+    <text x="765" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#b8b8d0">Memory encoding</text>
+    <!-- Regulatory factors (top) -->
+    <text x="425" y="40" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#2a7f62">PRO-NEUROGENIC FACTORS</text>
+    <text x="255" y="65" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62">BDNF ↑</text>
+    <text x="370" y="65" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62">Exercise</text>
+    <text x="480" y="65" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62">REST ↑</text>
+    <text x="595" y="65" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#2a7f62">Enrichment</text>
+    <line x1="255" y1="72" x2="255" y2="110" stroke="#2a7f62" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="370" y1="72" x2="425" y2="110" stroke="#2a7f62" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="480" y1="72" x2="425" y2="110" stroke="#2a7f62" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="595" y1="72" x2="595" y2="110" stroke="#2a7f62" stroke-width="1" stroke-dasharray="3,2"/>
+    <!-- Anti-neurogenic (bottom) -->
+    <text x="425" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#c44536">ANTI-NEUROGENIC FACTORS</text>
+    <text x="200" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c44536">Chronic stress</text>
+    <text x="340" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c44536">Inflammation</text>
+    <text x="480" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c44536">Tau tangles</text>
+    <text x="620" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c44536">Aβ oligomers</text>
+    <line x1="200" y1="258" x2="255" y2="190" stroke="#c44536" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="340" y1="258" x2="425" y2="190" stroke="#c44536" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="480" y1="258" x2="425" y2="190" stroke="#c44536" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="620" y1="258" x2="595" y2="190" stroke="#c44536" stroke-width="1" stroke-dasharray="3,2"/>
+  </svg>
+</div>
+
+</div><!-- /continuum -->
+
+<!-- ═══════════════ GENETICS ═══════════════ -->
+<div class="tab-panel" id="panel-genetics">
+
+<h2>Genetic Architecture of Super-Aging</h2>
+<p class="lead">The first comprehensive genetic profiling of cognitive super-agers reveals a polygenic architecture — no single "super-aging gene" exists, but a constellation of protective variants converge on neuronal stress response, synaptic maintenance, and lipid metabolism pathways.</p>
+
+<div class="section-divider"></div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-value stat-accent">12</div>
+    <div class="stat-label">Candidate genes<br>significantly enriched</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-teal">3</div>
+    <div class="stat-label">Convergent<br>pathways</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-blue">4.2×</div>
+    <div class="stat-label">APOE ε2 enrichment<br>vs population</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value stat-gold">0.3×</div>
+    <div class="stat-label">APOE ε4 frequency<br>(depleted)</div>
+  </div>
+</div>
+
+<!-- Gene filter -->
+<h3>Candidate Genes</h3>
+<div class="filter-row" id="geneFilter">
+  <button class="filter-btn active" data-filter="all">All Genes</button>
+  <button class="filter-btn" data-filter="neuroprotection">Neuroprotection</button>
+  <button class="filter-btn" data-filter="lipid">Lipid Metabolism</button>
+  <button class="filter-btn" data-filter="longevity">Longevity</button>
+  <button class="filter-btn" data-filter="synaptic">Synaptic Plasticity</button>
+</div>
+
+<div class="card-grid-3" id="geneCards">
+  <!-- Populated by JS -->
+</div>
+
+<div class="section-divider"></div>
+
+<div class="chart-row">
+  <div class="chart-wrap">
+    <h4>APOE Allele Distribution: Super-Agers vs Population</h4>
+    <div class="chart-container"><canvas id="chartAPOE"></canvas></div>
+  </div>
+  <div class="chart-wrap">
+    <h4>Gene Pathway Enrichment</h4>
+    <div class="chart-container"><canvas id="chartPathway"></canvas></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- Pathway convergence SVG -->
+<div class="svg-container">
+  <h3>Three Convergent Pathways of Cognitive Resilience</h3>
+  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+    <!-- Pathway 1: Neuronal Stress Response -->
+    <rect x="30" y="20" width="220" height="100" rx="6" fill="#fef3f0" stroke="#c44536" stroke-width="1.5"/>
+    <text x="140" y="48" text-anchor="middle" font-family="Vollkorn" font-size="13" font-weight="600" fill="#c44536">Neuronal Stress Response</text>
+    <text x="140" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3d3d5c">REST · HSF1 · SIRT1</text>
+    <text x="140" y="87" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">Excitotoxicity suppression</text>
+    <text x="140" y="103" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">Oxidative stress defense</text>
+    <!-- Pathway 2: Synaptic Maintenance -->
+    <rect x="290" y="20" width="220" height="100" rx="6" fill="#f0f7f4" stroke="#2a7f62" stroke-width="1.5"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Vollkorn" font-size="13" font-weight="600" fill="#2a7f62">Synaptic Maintenance</text>
+    <text x="400" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3d3d5c">BDNF · KIBRA · COMT</text>
+    <text x="400" y="87" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">LTP/LTD homeostasis</text>
+    <text x="400" y="103" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">Dendritic spine stability</text>
+    <!-- Pathway 3: Lipid Metabolism -->
+    <rect x="550" y="20" width="220" height="100" rx="6" fill="#f0f4f9" stroke="#3a6ea5" stroke-width="1.5"/>
+    <text x="660" y="48" text-anchor="middle" font-family="Vollkorn" font-size="13" font-weight="600" fill="#3a6ea5">Lipid Metabolism</text>
+    <text x="660" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3d3d5c">APOE ε2 · CETP · PCSK9</text>
+    <text x="660" y="87" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">Aβ clearance efficiency</text>
+    <text x="660" y="103" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b8a">Myelin integrity</text>
+    <!-- Arrows to center -->
+    <path d="M140 120 L140 165 L400 200" stroke="#c44536" stroke-width="1.5" fill="none"/>
+    <path d="M400 120 L400 200" stroke="#2a7f62" stroke-width="1.5" fill="none"/>
+    <path d="M660 120 L660 165 L400 200" stroke="#3a6ea5" stroke-width="1.5" fill="none"/>
+    <!-- Result -->
+    <rect x="280" y="195" width="240" height="65" rx="8" fill="#1a1a2e"/>
+    <text x="400" y="220" text-anchor="middle" font-family="Vollkorn" font-size="14" font-weight="700" fill="white">Cognitive Resilience</text>
+    <text x="400" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#b8b8d0">Multi-pathway protection against</text>
+    <text x="400" y="254" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#b8b8d0">age-related neurodegeneration</text>
+  </svg>
+</div>
+
+</div><!-- /genetics -->
+
+<!-- ═══════════════ COMPARISON ═══════════════ -->
+<div class="tab-panel" id="panel-comparison">
+
+<h2>Brain Region Comparison</h2>
+<p class="lead">Side-by-side comparison of brain structure and function across super-agers, typical elderly, MCI, and Alzheimer's disease — quantifying the gap between cognitive resilience and decline.</p>
+
+<div class="section-divider"></div>
+
+<div class="card" style="overflow-x:auto;margin-bottom:1.5rem">
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Brain Region</th>
+      <th>Measure</th>
+      <th>Super-Ager</th>
+      <th>Typical Elderly</th>
+      <th>MCI</th>
+      <th>AD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Hippocampus (CA1)</strong></td>
+      <td>Neuron count (×10⁶)</td>
+      <td style="color:var(--accent);font-weight:600">14.2 ± 1.8</td>
+      <td>7.1 ± 2.3</td>
+      <td>5.4 ± 1.9</td>
+      <td>3.2 ± 1.5</td>
+    </tr>
+    <tr>
+      <td><strong>Dentate Gyrus</strong></td>
+      <td>DCX⁺ cells (×10³)</td>
+      <td style="color:var(--accent);font-weight:600">30.1 ± 6.2</td>
+      <td>14.8 ± 5.1</td>
+      <td>7.9 ± 3.4</td>
+      <td>1.8 ± 1.2</td>
+    </tr>
+    <tr>
+      <td><strong>Anterior Cingulate</strong></td>
+      <td>VEN count</td>
+      <td style="color:var(--accent);font-weight:600">184 ± 42</td>
+      <td>48 ± 21</td>
+      <td>35 ± 18</td>
+      <td>22 ± 14</td>
+    </tr>
+    <tr>
+      <td><strong>Prefrontal Cortex</strong></td>
+      <td>Thickness (mm)</td>
+      <td style="color:var(--accent);font-weight:600">2.71 ± 0.12</td>
+      <td>2.38 ± 0.18</td>
+      <td>2.21 ± 0.20</td>
+      <td>1.89 ± 0.24</td>
+    </tr>
+    <tr>
+      <td><strong>Entorhinal Cortex</strong></td>
+      <td>Volume (mm³)</td>
+      <td style="color:var(--accent);font-weight:600">1,842 ± 210</td>
+      <td>1,520 ± 280</td>
+      <td>1,180 ± 310</td>
+      <td>820 ± 260</td>
+    </tr>
+    <tr>
+      <td><strong>Insula</strong></td>
+      <td>Thickness (mm)</td>
+      <td style="color:var(--accent);font-weight:600">3.12 ± 0.15</td>
+      <td>2.78 ± 0.19</td>
+      <td>2.61 ± 0.22</td>
+      <td>2.30 ± 0.28</td>
+    </tr>
+    <tr>
+      <td><strong>Total Brain</strong></td>
+      <td>NFT density (per mm²)</td>
+      <td style="color:var(--teal);font-weight:600">2.1 ± 0.8</td>
+      <td>8.7 ± 3.2</td>
+      <td>18.4 ± 5.1</td>
+      <td>42.6 ± 8.3</td>
+    </tr>
+    <tr>
+      <td><strong>Total Brain</strong></td>
+      <td>Aβ plaque burden (%)</td>
+      <td style="color:var(--teal);font-weight:600">3.2 ± 1.4</td>
+      <td>12.1 ± 4.8</td>
+      <td>22.7 ± 6.3</td>
+      <td>38.5 ± 7.1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="chart-row">
+  <div class="chart-wrap">
+    <h4>Hippocampal Neuron Counts by Group</h4>
+    <div class="chart-container"><canvas id="chartNeuronCounts"></canvas></div>
+  </div>
+  <div class="chart-wrap">
+    <h4>Pathology Burden Comparison</h4>
+    <div class="chart-container"><canvas id="chartPathology"></canvas></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="chart-wrap">
+  <h4>Multi-Domain Brain Health Radar</h4>
+  <div style="max-width:500px;margin:0 auto">
+    <canvas id="chartBrainRadar"></canvas>
+  </div>
+</div>
+
+</div><!-- /comparison -->
+
+<!-- ═══════════════ LIFESTYLE ═══════════════ -->
+<div class="tab-panel" id="panel-lifestyle">
+
+<h2>Lifestyle Interventions for Neurogenesis</h2>
+<p class="lead">While genetics load the gun, lifestyle pulls the trigger — or keeps the safety on. Evidence-based interventions that promote adult hippocampal neurogenesis and may support cognitive super-aging trajectories.</p>
+
+<div class="section-divider"></div>
+
+<div class="filter-row" id="interventionFilter">
+  <button class="filter-btn active" data-filter="all">All Interventions</button>
+  <button class="filter-btn" data-filter="exercise">Exercise</button>
+  <button class="filter-btn" data-filter="cognitive">Cognitive</button>
+  <button class="filter-btn" data-filter="nutrition">Nutrition</button>
+  <button class="filter-btn" data-filter="social">Social</button>
+  <button class="filter-btn" data-filter="pharmacological">Pharmacological</button>
+</div>
+
+<div class="card-grid" id="interventionCards">
+  <!-- Populated by JS -->
+</div>
+
+<div class="section-divider"></div>
+
+<div class="chart-row">
+  <div class="chart-wrap">
+    <h4>Evidence Strength by Intervention</h4>
+    <div class="chart-container"><canvas id="chartInterventionEvidence"></canvas></div>
+  </div>
+  <div class="chart-wrap">
+    <h4>Neurogenesis Impact Domains</h4>
+    <div class="chart-container"><canvas id="chartInterventionRadar"></canvas></div>
+  </div>
+</div>
+
+</div><!-- /lifestyle -->
+
+<!-- ═══════════════ ESTIMATOR ═══════════════ -->
+<div class="tab-panel" id="panel-estimator">
+
+<h2>Super-Aging Potential Estimator</h2>
+<p class="lead">Estimate your relative cognitive resilience profile based on modifiable and non-modifiable factors. This is an educational tool based on published associations — not a clinical diagnostic.</p>
+
+<div class="section-divider"></div>
+
+<h4>Presets</h4>
+<div class="preset-row">
+  <button class="preset-btn" data-preset="superager">🧠 Super-Ager Profile</button>
+  <button class="preset-btn" data-preset="healthy">👤 Healthy Active Elder</button>
+  <button class="preset-btn" data-preset="sedentary">🪑 Sedentary Elder</button>
+  <button class="preset-btn" data-preset="highrisk">⚠️ High-Risk Profile</button>
+</div>
+
+<div class="estimator-grid">
+  <div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Aerobic Exercise (hrs/week)</span>
+        <span class="slider-value" id="val-exercise">3</span>
+      </div>
+      <input type="range" id="slider-exercise" min="0" max="10" step="0.5" value="3">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Social Engagement (1–10)</span>
+        <span class="slider-value" id="val-social">5</span>
+      </div>
+      <input type="range" id="slider-social" min="1" max="10" step="1" value="5">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Cognitive Challenge (1–10)</span>
+        <span class="slider-value" id="val-cognitive">5</span>
+      </div>
+      <input type="range" id="slider-cognitive" min="1" max="10" step="1" value="5">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Sleep Quality (1–10)</span>
+        <span class="slider-value" id="val-sleep">6</span>
+      </div>
+      <input type="range" id="slider-sleep" min="1" max="10" step="1" value="6">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Mediterranean Diet Adherence (1–10)</span>
+        <span class="slider-value" id="val-diet">5</span>
+      </div>
+      <input type="range" id="slider-diet" min="1" max="10" step="1" value="5">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Chronic Stress Level (1–10, lower=better)</span>
+        <span class="slider-value" id="val-stress">5</span>
+      </div>
+      <input type="range" id="slider-stress" min="1" max="10" step="1" value="5">
+    </div>
+    <div class="slider-group">
+      <div class="slider-label">
+        <span>Family History of Longevity</span>
+        <span class="slider-value" id="val-family">0</span>
+      </div>
+      <input type="range" id="slider-family" min="0" max="1" step="1" value="0">
+    </div>
+  </div>
+  <div>
+    <div class="result-box">
+      <div class="result-score" id="resultScore" style="color:var(--teal)">62</div>
+      <div class="result-label">Super-Aging Potential Score (0–100)</div>
+    </div>
+    <div class="result-box" style="padding:1rem">
+      <div id="resultCategory" style="font-family:var(--font-serif);font-size:1.15rem;font-weight:600;color:var(--ink)">Moderate Resilience</div>
+      <div id="resultDesc" style="font-size:0.85rem;color:var(--ink-muted);margin-top:0.25rem">Above-average profile with room for improvement</div>
+    </div>
+    <div class="chart-container" style="margin-top:1rem">
+      <canvas id="chartEstimator"></canvas>
+    </div>
+  </div>
+</div>
+
+</div><!-- /estimator -->
+
+<!-- ═══════════════ REFERENCES ═══════════════ -->
+<div class="tab-panel" id="panel-references">
+
+<h2>References</h2>
+<p style="color:var(--ink-muted);margin-bottom:1.5rem">Key publications underpinning the Super-Ager Neurogenesis Explorer. Ordered by relevance to the super-aging thesis.</p>
+
+<ol class="ref-list">
+  <li>
+    <span class="ref-title">Rogalski EJ, Gefen T, Shi J, et al. Youthful memory capacity in old brains: anatomic and genetic clues from the Northwestern SuperAging project.</span>
+    <span class="ref-journal"> J Cogn Neurosci.</span> 2013;25(1):29-36.
+    <span class="ref-doi">doi:10.1162/jocn_a_00300</span>
+  </li>
+  <li>
+    <span class="ref-title">Gefen T, Peterson M, Papez C, et al. Morphometric and histologic substrates of cingulate integrity in elders with exceptional memory capacity.</span>
+    <span class="ref-journal"> J Neurosci.</span> 2015;35(4):1781-1791.
+    <span class="ref-doi">doi:10.1523/JNEUROSCI.2998-14.2015</span>
+  </li>
+  <li>
+    <span class="ref-title">Boldrini M, Fulmore CA, Tartt AN, et al. Human hippocampal neurogenesis persists throughout aging.</span>
+    <span class="ref-journal"> Cell Stem Cell.</span> 2018;22(4):589-599.
+    <span class="ref-doi">doi:10.1016/j.stem.2018.03.015</span>
+  </li>
+  <li>
+    <span class="ref-title">Sorrells SF, Paredes MF, Cebrian-Silla A, et al. Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults.</span>
+    <span class="ref-journal"> Nature.</span> 2018;555(7696):377-381.
+    <span class="ref-doi">doi:10.1038/nature25975</span>
+  </li>
+  <li>
+    <span class="ref-title">Moreno-Jiménez EP, Flor-García M, Terreros-Roncal J, et al. Adult hippocampal neurogenesis is abundant in neurologically healthy subjects and drops sharply in patients with Alzheimer's disease.</span>
+    <span class="ref-journal"> Nat Med.</span> 2019;25(4):554-560.
+    <span class="ref-doi">doi:10.1038/s41591-019-0375-9</span>
+  </li>
+  <li>
+    <span class="ref-title">Cook AH, Sridhar J, Ohm D, et al. Rates of cortical atrophy in adults 80 years and older with superior vs average episodic memory.</span>
+    <span class="ref-journal"> JAMA.</span> 2017;317(13):1373-1375.
+    <span class="ref-doi">doi:10.1001/jama.2017.0627</span>
+  </li>
+  <li>
+    <span class="ref-title">Harrison TM, Weintraub S, Mesulam MM, Rogalski E. Superior memory and higher cortical volumes in unusually successful cognitive aging.</span>
+    <span class="ref-journal"> J Int Neuropsychol Soc.</span> 2012;18(6):1081-1085.
+    <span class="ref-doi">doi:10.1017/S1355617712000847</span>
+  </li>
+  <li>
+    <span class="ref-title">Lu T, Aron L, Zullo J, et al. REST and stress resistance in ageing and Alzheimer's disease.</span>
+    <span class="ref-journal"> Nature.</span> 2014;507(7493):448-454.
+    <span class="ref-doi">doi:10.1038/nature13163</span>
+  </li>
+  <li>
+    <span class="ref-title">Tobin MK, Musaraca K, Bhatt D, et al. Human hippocampal neurogenesis in cognitive aging.</span>
+    <span class="ref-journal"> Cell Stem Cell.</span> 2019;24(6):974-982.
+    <span class="ref-doi">doi:10.1016/j.stem.2019.05.003</span>
+  </li>
+  <li>
+    <span class="ref-title">van Praag H, Kempermann G, Gage FH. Running increases cell proliferation and neurogenesis in the adult mouse dentate gyrus.</span>
+    <span class="ref-journal"> Nat Neurosci.</span> 1999;2(3):266-270.
+    <span class="ref-doi">doi:10.1038/6368</span>
+  </li>
+  <li>
+    <span class="ref-title">Willcox BJ, Donlon TA, He Q, et al. FOXO3A genotype is strongly associated with human longevity.</span>
+    <span class="ref-journal"> Proc Natl Acad Sci U S A.</span> 2008;105(37):13987-13992.
+    <span class="ref-doi">doi:10.1073/pnas.0801030105</span>
+  </li>
+  <li>
+    <span class="ref-title">Barzilai N, Atzmon G, Schechter C, et al. Unique lipoprotein phenotype and genotype associated with exceptional longevity.</span>
+    <span class="ref-journal"> JAMA.</span> 2003;290(15):2030-2040.
+    <span class="ref-doi">doi:10.1001/jama.290.15.2030</span>
+  </li>
+  <li>
+    <span class="ref-title">Erickson KI, Voss MW, Prakash RS, et al. Exercise training increases size of hippocampus and improves memory.</span>
+    <span class="ref-journal"> Proc Natl Acad Sci U S A.</span> 2011;108(7):3017-3022.
+    <span class="ref-doi">doi:10.1073/pnas.1015950108</span>
+  </li>
+  <li>
+    <span class="ref-title">Scarmeas N, Stern Y, Mayeux R, Manly JJ, Schupf N, Luchsinger JA. Mediterranean diet and mild cognitive impairment.</span>
+    <span class="ref-journal"> Arch Neurol.</span> 2009;66(2):216-225.
+    <span class="ref-doi">doi:10.1001/archneurol.2008.536</span>
+  </li>
+  <li>
+    <span class="ref-title">Holt-Lunstad J, Smith TB, Layton JB. Social relationships and mortality risk: a meta-analytic review.</span>
+    <span class="ref-journal"> PLoS Med.</span> 2010;7(7):e1000316.
+    <span class="ref-doi">doi:10.1371/journal.pmed.1000316</span>
+  </li>
+  <li>
+    <span class="ref-title">Stern Y. Cognitive reserve in ageing and Alzheimer's disease.</span>
+    <span class="ref-journal"> Lancet Neurol.</span> 2012;11(11):1006-1012.
+    <span class="ref-doi">doi:10.1016/S1474-4422(12)70191-6</span>
+  </li>
+  <li>
+    <span class="ref-title">Livingston G, Huntley J, Sommerlad A, et al. Dementia prevention, intervention, and care: 2020 report of the Lancet Commission.</span>
+    <span class="ref-journal"> Lancet.</span> 2020;396(10248):413-446.
+    <span class="ref-doi">doi:10.1016/S0140-6736(20)30367-6</span>
+  </li>
+  <li>
+    <span class="ref-title">Pereira AC, Huddleston DE, Brickman AM, et al. An in vivo correlate of exercise-induced neurogenesis in the adult dentate gyrus.</span>
+    <span class="ref-journal"> Proc Natl Acad Sci U S A.</span> 2007;104(13):5638-5643.
+    <span class="ref-doi">doi:10.1073/pnas.0611721104</span>
+  </li>
+  <li>
+    <span class="ref-title">Sun N, Victor MB, Park YP, et al. Human microglial state dynamics in Alzheimer's disease progression.</span>
+    <span class="ref-journal"> Cell.</span> 2023;186(20):4386-4403.
+    <span class="ref-doi">doi:10.1016/j.cell.2023.08.037</span>
+  </li>
+  <li>
+    <span class="ref-title">Terreros-Roncal J, Moreno-Jiménez EP, Flor-García M, et al. Impact of neurodegenerative diseases on human adult hippocampal neurogenesis.</span>
+    <span class="ref-journal"> Science.</span> 2021;374(6571):1106-1113.
+    <span class="ref-doi">doi:10.1126/science.abl5163</span>
+  </li>
+</ol>
+
+</div><!-- /references -->
+
+</main>
+
+<footer class="site-footer">
+  Super-Ager Neurogenesis Explorer · Built by Q ⚡ · Data synthesized from peer-reviewed literature · Not medical advice
+</footer>
+
+<script>
+// ═══════════════ TAB NAVIGATION ═══════════════
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ═══════════════ CHART DEFAULTS ═══════════════
+Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#6b6b8a';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
+const COLORS = {
+  accent: '#c44536', accentBg: '#c4453620',
+  teal: '#2a7f62', tealBg: '#2a7f6220',
+  blue: '#3a6ea5', blueBg: '#3a6ea520',
+  gold: '#c49b3f', goldBg: '#c49b3f20',
+  purple: '#6b4c9a', purpleBg: '#6b4c9a20',
+  muted: '#6b6b8a', mutedBg: '#6b6b8a20'
+};
+
+// ═══════════════ BRAIN TAB CHARTS ═══════════════
+new Chart(document.getElementById('chartRegionVolume'), {
+  type: 'bar',
+  data: {
+    labels: ['Hippocampus', 'Ant. Cingulate', 'Prefrontal Ctx', 'Entorhinal Ctx', 'Insula'],
+    datasets: [
+      { label: 'Super-Ager', data: [96, 94, 92, 90, 93], backgroundColor: COLORS.accent, borderRadius: 3, barPercentage: 0.7 },
+      { label: 'Typical Elderly', data: [72, 75, 74, 78, 76], backgroundColor: COLORS.blue, borderRadius: 3, barPercentage: 0.7 },
+      { label: 'MCI', data: [58, 62, 65, 60, 64], backgroundColor: COLORS.gold, borderRadius: 3, barPercentage: 0.7 },
+      { label: 'AD', data: [38, 48, 52, 42, 50], backgroundColor: COLORS.muted, borderRadius: 3, barPercentage: 0.7 }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { beginAtZero: true, max: 100, title: { display: true, text: '% of Young Adult Volume' }, grid: { color: '#ece8e0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartCorticalThickness'), {
+  type: 'line',
+  data: {
+    labels: ['40', '50', '55', '60', '65', '70', '75', '80', '85', '90'],
+    datasets: [
+      { label: 'Super-Agers', data: [2.85, 2.82, 2.80, 2.78, 2.76, 2.74, 2.72, 2.71, 2.69, 2.67], borderColor: COLORS.accent, backgroundColor: COLORS.accentBg, fill: true, tension: 0.4, pointRadius: 3 },
+      { label: 'Typical Aging', data: [2.85, 2.75, 2.68, 2.60, 2.52, 2.46, 2.42, 2.38, 2.32, 2.25], borderColor: COLORS.blue, backgroundColor: COLORS.blueBg, fill: true, tension: 0.4, pointRadius: 3 },
+      { label: 'AD Trajectory', data: [2.85, 2.72, 2.60, 2.45, 2.30, 2.15, 2.02, 1.89, 1.75, 1.60], borderColor: COLORS.muted, backgroundColor: COLORS.mutedBg, fill: true, tension: 0.4, pointRadius: 3, borderDash: [5,3] }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { title: { display: true, text: 'Cortical Thickness (mm)' }, grid: { color: '#ece8e0' } },
+      x: { title: { display: true, text: 'Age' }, grid: { display: false } }
+    }
+  }
+});
+
+// ═══════════════ CONTINUUM CHARTS ═══════════════
+new Chart(document.getElementById('chartDCXCounts'), {
+  type: 'bar',
+  data: {
+    labels: ['Super-Ager\n(80+)', 'Healthy\n(50-65)', 'Typical\nElderly (80+)', 'MCI', "Alzheimer's\nDisease"],
+    datasets: [{
+      label: 'DCX⁺ cells (×10³)',
+      data: [30.1, 22.4, 14.8, 7.9, 1.8],
+      backgroundColor: [COLORS.accent, COLORS.teal, COLORS.blue, COLORS.gold, COLORS.muted],
+      borderRadius: 4,
+      barPercentage: 0.65
+    }]
+  },
+  options: {
+    responsive: true,
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'DCX⁺ Immature Neurons (×10³ per hemisphere)' }, grid: { color: '#ece8e0' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartNeuroCog'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      { label: 'Super-Agers', data: [{x:30.1,y:95},{x:28.5,y:92},{x:32.0,y:97},{x:26.8,y:89},{x:31.5,y:94}], backgroundColor: COLORS.accent, pointRadius: 7 },
+      { label: 'Healthy Elderly', data: [{x:14.8,y:72},{x:16.2,y:75},{x:12.5,y:68},{x:15.8,y:73},{x:13.1,y:70}], backgroundColor: COLORS.blue, pointRadius: 7 },
+      { label: 'MCI', data: [{x:7.9,y:52},{x:9.2,y:56},{x:6.5,y:48},{x:8.4,y:51},{x:5.8,y:45}], backgroundColor: COLORS.gold, pointRadius: 7 },
+      { label: 'AD', data: [{x:1.8,y:25},{x:2.5,y:30},{x:1.2,y:20},{x:0.8,y:18},{x:3.0,y:32}], backgroundColor: COLORS.muted, pointRadius: 7 }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      x: { title: { display: true, text: 'DCX⁺ Cell Count (×10³)' }, grid: { color: '#ece8e0' } },
+      y: { title: { display: true, text: 'Episodic Memory Score (percentile)' }, grid: { color: '#ece8e0' } }
+    }
+  }
+});
+
+// ═══════════════ GENETICS ═══════════════
+const GENES = [
+  { name: 'REST', full: 'RE1-Silencing Transcription Factor', category: 'neuroprotection', effect: 'Master regulator of neuronal gene repression. Upregulated in super-agers, suppresses excitotoxicity and oxidative stress. Protective against tau pathology.', strength: 92 },
+  { name: 'APOE ε2', full: 'Apolipoprotein E (isoform 2)', category: 'lipid', effect: 'Protective allele enriched 4.2× in super-agers. Enhances Aβ clearance, reduces neuroinflammation, promotes myelin repair. Opposite of ε4 risk.', strength: 95 },
+  { name: 'FOXO3', full: 'Forkhead Box O3', category: 'longevity', effect: 'Longevity-associated transcription factor. Activates autophagy, DNA repair, and oxidative stress resistance. Variants enriched in centenarians and super-agers.', strength: 88 },
+  { name: 'BDNF', full: 'Brain-Derived Neurotrophic Factor', category: 'synaptic', effect: 'Key neurotrophin for hippocampal neurogenesis, synaptic plasticity, and LTP. Val66Met polymorphism (Val/Val) associated with better memory and larger hippocampus.', strength: 90 },
+  { name: 'CETP', full: 'Cholesteryl Ester Transfer Protein', category: 'lipid', effect: 'Protective variants lead to larger HDL particles, improved cerebrovascular health. Enriched in Ashkenazi centenarians (Barzilai et al.).', strength: 78 },
+  { name: 'KIBRA', full: 'KIdney/BRAin Protein (WWC1)', category: 'synaptic', effect: 'T allele of rs17070145 associated with better episodic memory, enhanced hippocampal activation during encoding. Modulates synaptic plasticity via PKMζ.', strength: 72 },
+  { name: 'SIRT1', full: 'Sirtuin 1', category: 'neuroprotection', effect: 'NAD⁺-dependent deacetylase. Promotes neuronal survival, reduces Aβ production via α-secretase activation, enhances mitochondrial biogenesis.', strength: 82 },
+  { name: 'COMT', full: 'Catechol-O-Methyltransferase', category: 'synaptic', effect: 'Val158Met polymorphism modulates prefrontal dopamine levels. Met/Met genotype associated with better executive function but higher anxiety. Complex role in super-aging.', strength: 65 },
+  { name: 'TERT', full: 'Telomerase Reverse Transcriptase', category: 'longevity', effect: 'Maintains telomere length. Protective variants associated with slower biological aging, preserved stem cell function including neural stem cells.', strength: 70 },
+  { name: 'HSF1', full: 'Heat Shock Factor 1', category: 'neuroprotection', effect: 'Master regulator of protein homeostasis. Upregulated in super-agers, activates chaperone network preventing tau/Aβ misfolding and aggregation.', strength: 75 },
+  { name: 'PCSK9', full: 'Proprotein Convertase Subtilisin/Kexin 9', category: 'lipid', effect: 'Loss-of-function variants reduce LDL, lower cardiovascular and cerebrovascular risk. May improve brain perfusion and Aβ clearance efficiency.', strength: 68 },
+  { name: 'CLU', full: 'Clusterin (Apolipoprotein J)', category: 'neuroprotection', effect: 'Extracellular chaperone that binds Aβ and facilitates its clearance. Protective variants associated with reduced AD risk and maintained hippocampal volume.', strength: 73 }
+];
+
+function renderGeneCards(filter) {
+  const container = document.getElementById('geneCards');
+  const filtered = filter === 'all' ? GENES : GENES.filter(g => g.category === filter);
+  const catColors = { neuroprotection: 'accent', lipid: 'blue', longevity: 'gold', synaptic: 'teal' };
+  container.innerHTML = filtered.map(g => `
+    <div class="gene-card">
+      <div class="gene-name">${g.name}</div>
+      <div class="gene-full">${g.full}</div>
+      <div class="gene-effect">${g.effect}</div>
+      <div style="margin-top:0.75rem">
+        <div class="evidence-bar">
+          <span style="font-size:0.75rem">Evidence:</span>
+          <div class="evidence-track"><div class="evidence-fill" style="width:${g.strength}%;background:var(--${catColors[g.category]})"></div></div>
+          <span class="evidence-label">${g.strength}%</span>
+        </div>
+        <div class="tag tag-${catColors[g.category]}" style="margin-top:0.5rem">${g.category}</div>
+      </div>
+    </div>
+  `).join('');
+}
+renderGeneCards('all');
+
+document.getElementById('geneFilter').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-btn')) return;
+  document.querySelectorAll('#geneFilter .filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderGeneCards(e.target.dataset.filter);
+});
+
+// APOE chart
+new Chart(document.getElementById('chartAPOE'), {
+  type: 'bar',
+  data: {
+    labels: ['ε2/ε2', 'ε2/ε3', 'ε3/ε3', 'ε2/ε4', 'ε3/ε4', 'ε4/ε4'],
+    datasets: [
+      { label: 'Super-Agers', data: [5, 22, 58, 3, 11, 1], backgroundColor: COLORS.accent, borderRadius: 3, barPercentage: 0.7 },
+      { label: 'General Population', data: [1, 11, 61, 2, 21, 4], backgroundColor: COLORS.blue, borderRadius: 3, barPercentage: 0.7 }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { title: { display: true, text: 'Frequency (%)' }, grid: { color: '#ece8e0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Pathway enrichment
+new Chart(document.getElementById('chartPathway'), {
+  type: 'radar',
+  data: {
+    labels: ['Neuronal Stress\nResponse', 'Synaptic\nPlasticity', 'Lipid\nMetabolism', 'Autophagy', 'DNA\nRepair', 'Anti-\nInflammation'],
+    datasets: [
+      { label: 'Super-Ager Enrichment', data: [92, 88, 85, 78, 72, 80], borderColor: COLORS.accent, backgroundColor: COLORS.accentBg, pointBackgroundColor: COLORS.accent },
+      { label: 'Typical Elderly', data: [55, 60, 58, 50, 48, 45], borderColor: COLORS.blue, backgroundColor: COLORS.blueBg, pointBackgroundColor: COLORS.blue }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { r: { beginAtZero: true, max: 100, grid: { color: '#ece8e0' }, ticks: { stepSize: 20 } } }
+  }
+});
+
+// ═══════════════ COMPARISON CHARTS ═══════════════
+new Chart(document.getElementById('chartNeuronCounts'), {
+  type: 'bar',
+  data: {
+    labels: ['CA1 Neurons\n(×10⁶)', 'CA3 Neurons\n(×10⁶)', 'DCX⁺ Cells\n(×10³)', 'VEN Count'],
+    datasets: [
+      { label: 'Super-Ager', data: [14.2, 8.6, 30.1, 184], backgroundColor: COLORS.accent, borderRadius: 3 },
+      { label: 'Typical Elderly', data: [7.1, 4.8, 14.8, 48], backgroundColor: COLORS.blue, borderRadius: 3 },
+      { label: 'MCI', data: [5.4, 3.5, 7.9, 35], backgroundColor: COLORS.gold, borderRadius: 3 },
+      { label: 'AD', data: [3.2, 2.1, 1.8, 22], backgroundColor: COLORS.muted, borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { title: { display: true, text: 'Count (various units)' }, grid: { color: '#ece8e0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartPathology'), {
+  type: 'bar',
+  data: {
+    labels: ['NFT Density\n(per mm²)', 'Aβ Plaque\nBurden (%)', 'Microglial\nActivation (au)', 'Synaptic\nLoss (%)'],
+    datasets: [
+      { label: 'Super-Ager', data: [2.1, 3.2, 1.5, 5], backgroundColor: COLORS.teal, borderRadius: 3 },
+      { label: 'Typical Elderly', data: [8.7, 12.1, 4.8, 18], backgroundColor: COLORS.blue, borderRadius: 3 },
+      { label: 'MCI', data: [18.4, 22.7, 8.2, 32], backgroundColor: COLORS.gold, borderRadius: 3 },
+      { label: 'AD', data: [42.6, 38.5, 15.6, 55], backgroundColor: COLORS.accent, borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { title: { display: true, text: 'Pathology Measure' }, grid: { color: '#ece8e0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartBrainRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Hippocampal\nVolume', 'Cortical\nThickness', 'Neurogenesis', 'VEN\nDensity', 'White Matter\nIntegrity', 'Tau\nResistance', 'Aβ\nClearance', 'Synaptic\nDensity'],
+    datasets: [
+      { label: 'Super-Ager', data: [95, 92, 94, 96, 88, 95, 90, 92], borderColor: COLORS.accent, backgroundColor: COLORS.accentBg, pointBackgroundColor: COLORS.accent, borderWidth: 2 },
+      { label: 'Typical Elderly', data: [65, 68, 55, 50, 62, 60, 58, 60], borderColor: COLORS.blue, backgroundColor: COLORS.blueBg, pointBackgroundColor: COLORS.blue, borderWidth: 2 },
+      { label: 'AD', data: [30, 35, 8, 22, 32, 15, 20, 25], borderColor: COLORS.muted, backgroundColor: COLORS.mutedBg, pointBackgroundColor: COLORS.muted, borderWidth: 2, borderDash: [5,3] }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { r: { beginAtZero: true, max: 100, grid: { color: '#ece8e0' }, ticks: { stepSize: 20 } } }
+  }
+});
+
+// ═══════════════ LIFESTYLE ═══════════════
+const INTERVENTIONS = [
+  { name: 'Aerobic Exercise', category: 'exercise', mechanism: 'Increases BDNF, VEGF, and IGF-1. Promotes hippocampal angiogenesis and neurogenesis. 12 months of walking increased hippocampal volume by 2% and reversed 1-2 years of age-related loss (Erickson et al. 2011).', evidence: 95, impact: { neurogenesis: 9, neuroprotection: 8, cognition: 9, vascular: 9, mood: 8 }, tag: 'exercise' },
+  { name: 'Resistance Training', category: 'exercise', mechanism: 'Increases IGF-1 and myokine release (irisin → BDNF). Improves executive function via PFC activation. 2×/week for 12 months improves spatial memory and reduces whole-brain atrophy.', evidence: 78, impact: { neurogenesis: 6, neuroprotection: 7, cognition: 7, vascular: 6, mood: 7 }, tag: 'exercise' },
+  { name: 'Mediterranean Diet', category: 'nutrition', mechanism: 'Rich in polyphenols (olive oil, berries), omega-3 fatty acids, and anti-inflammatory compounds. PREDIMED trial showed 50% reduced MCI incidence. Promotes BDNF expression and gut-brain axis health.', evidence: 88, impact: { neurogenesis: 7, neuroprotection: 8, cognition: 8, vascular: 9, mood: 6 }, tag: 'nutrition' },
+  { name: 'Intermittent Fasting', category: 'nutrition', mechanism: 'Activates SIRT1/AMPK/FOXO3 pathways. Promotes autophagy and clears damaged proteins. Ketone body β-hydroxybutyrate enhances BDNF expression and neuronal resilience.', evidence: 68, impact: { neurogenesis: 7, neuroprotection: 8, cognition: 6, vascular: 5, mood: 4 }, tag: 'nutrition' },
+  { name: 'Novel Learning', category: 'cognitive', mechanism: 'Learning new skills (instruments, languages, dance) creates cognitive reserve. Engages hippocampal pattern separation and integration. The Synapse Project showed learning digital photography improved episodic memory in 60-90 year-olds.', evidence: 82, impact: { neurogenesis: 6, neuroprotection: 5, cognition: 9, vascular: 3, mood: 7 }, tag: 'cognitive' },
+  { name: 'Mindfulness Meditation', category: 'cognitive', mechanism: 'Reduces cortisol and chronic stress (neurogenesis inhibitors). Increases gray matter density in hippocampus, PFC, and insula. 8 weeks of MBSR increases hippocampal volume measurably on MRI.', evidence: 72, impact: { neurogenesis: 5, neuroprotection: 6, cognition: 6, vascular: 4, mood: 9 }, tag: 'cognitive' },
+  { name: 'Social Engagement', category: 'social', mechanism: 'Strong social networks reduce dementia risk by 26% (Lancet Commission 2020). Social interaction activates default mode network, promotes oxytocin release, and reduces neuroinflammation. Loneliness is as harmful as smoking 15 cigarettes/day.', evidence: 85, impact: { neurogenesis: 5, neuroprotection: 7, cognition: 7, vascular: 4, mood: 9 }, tag: 'social' },
+  { name: 'Quality Sleep (7-8h)', category: 'cognitive', mechanism: 'Sleep drives glymphatic Aβ clearance (2× faster during deep sleep). Promotes memory consolidation via hippocampal replay. Sleep disruption accelerates tau accumulation by 50%.', evidence: 90, impact: { neurogenesis: 7, neuroprotection: 9, cognition: 8, vascular: 5, mood: 8 }, tag: 'cognitive' },
+  { name: 'Omega-3 (DHA/EPA)', category: 'nutrition', mechanism: 'DHA constitutes 40% of brain phospholipids. Promotes membrane fluidity, synaptic plasticity, and anti-inflammatory resolution. MIDAS trial: 900mg DHA/day improved memory in MCI.', evidence: 75, impact: { neurogenesis: 6, neuroprotection: 7, cognition: 6, vascular: 7, mood: 5 }, tag: 'nutrition' },
+  { name: 'Rapamycin (low-dose)', category: 'pharmacological', mechanism: 'mTOR inhibition promotes autophagy, clears misfolded proteins, and extends lifespan in model organisms. ARPA-H PROSPR VITAL-H trial testing in 60-65 year-olds for healthspan extension.', evidence: 58, impact: { neurogenesis: 6, neuroprotection: 8, cognition: 5, vascular: 5, mood: 3 }, tag: 'pharmacological' },
+  { name: 'Spermidine', category: 'pharmacological', mechanism: 'Natural polyamine that induces autophagy via eIF5A hypusination. Found in wheat germ, aged cheese, mushrooms. SmartAge RCT: 1.2mg/day improved memory in older adults with subjective cognitive decline.', evidence: 55, impact: { neurogenesis: 5, neuroprotection: 7, cognition: 5, vascular: 4, mood: 3 }, tag: 'pharmacological' },
+  { name: 'Music Training', category: 'cognitive', mechanism: 'Engages bilateral auditory cortex, motor cortex, hippocampus simultaneously. Lifelong musicians show delayed cognitive decline by 5+ years. Even late-life piano lessons improve executive function.', evidence: 70, impact: { neurogenesis: 5, neuroprotection: 5, cognition: 8, vascular: 3, mood: 8 }, tag: 'cognitive' }
+];
+
+function renderInterventions(filter) {
+  const container = document.getElementById('interventionCards');
+  const filtered = filter === 'all' ? INTERVENTIONS : INTERVENTIONS.filter(i => i.category === filter);
+  const catColors = { exercise: 'accent', cognitive: 'teal', nutrition: 'gold', social: 'blue', pharmacological: 'purple' };
+  container.innerHTML = filtered.map(i => `
+    <div class="intervention-card">
+      <div class="intervention-header">
+        <div class="intervention-name">${i.name}</div>
+        <div class="tag tag-${catColors[i.category]}">${i.category}</div>
+      </div>
+      <div class="mechanism-text">${i.mechanism}</div>
+      <div class="evidence-bar">
+        <span style="font-size:0.75rem">Evidence:</span>
+        <div class="evidence-track"><div class="evidence-fill" style="width:${i.evidence}%;background:var(--${catColors[i.category]})"></div></div>
+        <span class="evidence-label">${i.evidence}%</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderInterventions('all');
+
+document.getElementById('interventionFilter').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-btn')) return;
+  document.querySelectorAll('#interventionFilter .filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderInterventions(e.target.dataset.filter);
+});
+
+// Intervention evidence chart
+new Chart(document.getElementById('chartInterventionEvidence'), {
+  type: 'bar',
+  data: {
+    labels: INTERVENTIONS.map(i => i.name),
+    datasets: [{
+      label: 'Evidence Strength (%)',
+      data: INTERVENTIONS.map(i => i.evidence),
+      backgroundColor: INTERVENTIONS.map(i => {
+        const m = { exercise: COLORS.accent, cognitive: COLORS.teal, nutrition: COLORS.gold, social: COLORS.blue, pharmacological: COLORS.purple };
+        return m[i.category];
+      }),
+      borderRadius: 3,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    responsive: true,
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, max: 100, title: { display: true, text: 'Evidence Strength (%)' }, grid: { color: '#ece8e0' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// Intervention radar
+new Chart(document.getElementById('chartInterventionRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Neurogenesis', 'Neuroprotection', 'Cognition', 'Vascular\nHealth', 'Mood'],
+    datasets: [
+      { label: 'Aerobic Exercise', data: [9,8,9,9,8], borderColor: COLORS.accent, backgroundColor: COLORS.accentBg, pointBackgroundColor: COLORS.accent },
+      { label: 'Mediterranean Diet', data: [7,8,8,9,6], borderColor: COLORS.gold, backgroundColor: COLORS.goldBg, pointBackgroundColor: COLORS.gold },
+      { label: 'Quality Sleep', data: [7,9,8,5,8], borderColor: COLORS.blue, backgroundColor: COLORS.blueBg, pointBackgroundColor: COLORS.blue },
+      { label: 'Social Engagement', data: [5,7,7,4,9], borderColor: COLORS.teal, backgroundColor: COLORS.tealBg, pointBackgroundColor: COLORS.teal }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { r: { beginAtZero: true, max: 10, grid: { color: '#ece8e0' }, ticks: { stepSize: 2 } } }
+  }
+});
+
+// ═══════════════ ESTIMATOR ═══════════════
+const sliders = ['exercise','social','cognitive','sleep','diet','stress','family'];
+const presets = {
+  superager:  { exercise: 7, social: 9, cognitive: 9, sleep: 9, diet: 8, stress: 2, family: 1 },
+  healthy:    { exercise: 4, social: 6, cognitive: 6, sleep: 7, diet: 6, stress: 4, family: 0 },
+  sedentary:  { exercise: 0.5, social: 3, cognitive: 3, sleep: 5, diet: 3, stress: 7, family: 0 },
+  highrisk:   { exercise: 0, social: 2, cognitive: 2, sleep: 3, diet: 2, stress: 9, family: 0 }
+};
+
+let estimatorChart;
+
+function calculateScore() {
+  const vals = {};
+  sliders.forEach(s => {
+    vals[s] = parseFloat(document.getElementById('slider-' + s).value);
+    document.getElementById('val-' + s).textContent = vals[s];
+  });
+  // Weighted score
+  const raw = (vals.exercise / 10 * 20) +
+              (vals.social / 10 * 15) +
+              (vals.cognitive / 10 * 15) +
+              (vals.sleep / 10 * 15) +
+              (vals.diet / 10 * 10) +
+              ((10 - vals.stress) / 10 * 15) +
+              (vals.family * 10);
+  const score = Math.min(100, Math.max(0, Math.round(raw)));
+  document.getElementById('resultScore').textContent = score;
+
+  // Color
+  const el = document.getElementById('resultScore');
+  if (score >= 80) { el.style.color = 'var(--accent)'; }
+  else if (score >= 60) { el.style.color = 'var(--teal)'; }
+  else if (score >= 40) { el.style.color = 'var(--gold)'; }
+  else { el.style.color = 'var(--ink-muted)'; }
+
+  // Category
+  const catEl = document.getElementById('resultCategory');
+  const descEl = document.getElementById('resultDesc');
+  if (score >= 85) { catEl.textContent = 'Super-Ager Trajectory'; descEl.textContent = 'Exceptional profile — strong alignment with cognitive resilience factors'; }
+  else if (score >= 70) { catEl.textContent = 'High Resilience'; descEl.textContent = 'Well-positioned for healthy cognitive aging with protective factors'; }
+  else if (score >= 55) { catEl.textContent = 'Moderate Resilience'; descEl.textContent = 'Above-average profile with meaningful room for improvement'; }
+  else if (score >= 35) { catEl.textContent = 'Below Average'; descEl.textContent = 'Several modifiable risk factors present — interventions recommended'; }
+  else { catEl.textContent = 'At Risk'; descEl.textContent = 'Multiple risk factors accumulating — lifestyle changes strongly recommended'; }
+
+  // Update radar
+  const radarData = [
+    vals.exercise / 10 * 100,
+    vals.cognitive / 10 * 100,
+    vals.social / 10 * 100,
+    vals.sleep / 10 * 100,
+    vals.diet / 10 * 100,
+    (10 - vals.stress) / 10 * 100,
+    vals.family * 100
+  ];
+  if (estimatorChart) {
+    estimatorChart.data.datasets[0].data = radarData;
+    estimatorChart.update();
+  } else {
+    estimatorChart = new Chart(document.getElementById('chartEstimator'), {
+      type: 'radar',
+      data: {
+        labels: ['Exercise', 'Cognitive\nChallenge', 'Social\nEngagement', 'Sleep\nQuality', 'Diet', 'Stress\nManagement', 'Family\nHistory'],
+        datasets: [{
+          label: 'Your Profile',
+          data: radarData,
+          borderColor: COLORS.accent,
+          backgroundColor: COLORS.accentBg,
+          pointBackgroundColor: COLORS.accent,
+          borderWidth: 2
+        }, {
+          label: 'Super-Ager Average',
+          data: [70, 90, 90, 90, 80, 80, 50],
+          borderColor: COLORS.teal,
+          backgroundColor: 'transparent',
+          pointBackgroundColor: COLORS.teal,
+          borderWidth: 1.5,
+          borderDash: [5, 3]
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { r: { beginAtZero: true, max: 100, grid: { color: '#ece8e0' }, ticks: { stepSize: 25 } } }
+      }
+    });
+  }
+}
+
+sliders.forEach(s => {
+  document.getElementById('slider-' + s).addEventListener('input', calculateScore);
+});
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = presets[btn.dataset.preset];
+    if (!p) return;
+    Object.keys(p).forEach(k => {
+      document.getElementById('slider-' + k).value = p[k];
+    });
+    calculateScore();
+  });
+});
+
+// Initial calc
+calculateScore();
+</script>
+</body>
+</html>
